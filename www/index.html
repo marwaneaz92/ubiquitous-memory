@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pharma Quiz</title>
+<meta name="description" content="Pharma Quiz - quiz de pharmacie / اختبار الصيدلة">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%231565c0%27/%3E%3Cpath d=%27M0 64L64 0v64z%27 fill=%27%231b9e6b%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3E%E2%84%9E%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--surf:#f3f7fb;--ink:#14263a;--mut:#5b6b7c;--line:#dbe5ee;--blue:#1565c0;--blue-d:#0d4a8f;--green:#1b9e6b;--green-bg:#e3f6ee;--red:#c8372d;--red-bg:#fdeceb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1823;--surf:#17232f;--ink:#e8eef5;--mut:#9fb0c1;--line:#273747;--blue:#5aa2ee;--blue-d:#8cc0f7;--green:#3cc891;--green-bg:#12392b;--red:#ef7b72;--red-bg:#3a1d1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1823;--surf:#17232f;--ink:#e8eef5;--mut:#9fb0c1;--line:#273747;--blue:#5aa2ee;--blue-d:#8cc0f7;--green:#3cc891;--green-bg:#12392b;--red:#ef7b72;--red-bg:#3a1d1b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:10px;padding:8px 0 16px;border-bottom:3px solid var(--green);margin-bottom:20px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--blue) 50%,var(--green) 50%);display:grid;place-items:center;color:#fff;font-size:20px;cursor:pointer;border:0}
+h1{font-size:22px;margin:0;color:var(--blue);letter-spacing:-.3px}
+h2{font-size:20px;margin:0 0 4px}
+.ar{font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,serif;color:var(--mut);font-weight:400;direction:rtl;unicode-bidi:isolate}
+.sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.stat{background:var(--surf);border-radius:14px;padding:16px;border-left:5px solid var(--blue)}
+.stat.g{border-left-color:var(--green)}
+.stat b{display:block;font-size:34px;line-height:1.1;color:var(--blue)}.stat.g b{color:var(--green)}
+.btn{font:inherit;font-weight:600;border:2px solid var(--blue);background:var(--bg);color:var(--blue);padding:12px 16px;border-radius:12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:48px}
+.btn:hover{background:var(--surf)}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:var(--blue-d)}
+.btn.g{background:var(--green);border-color:var(--green);color:#fff}.btn.g:hover{filter:brightness(.92)}
+.btn.d{border-color:var(--red);color:var(--red)}
+.btn.s{padding:8px 12px;min-height:40px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn .ar{color:inherit;opacity:.85;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sec{margin:20px 0 10px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--mut)}
+.empty b{color:var(--ink);display:block;margin-bottom:6px}
+.item{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;flex-wrap:wrap}
+.item img,.ph{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--surf);flex:none}
+.item .t{flex:1;min-width:140px}.item .t b{display:block}.item .t span{color:var(--mut);font-size:14px}
+.tag{display:inline-block;background:var(--green-bg);color:var(--green);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:600}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],select{width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input[type=text]:focus,select:focus{border-color:var(--blue)}
+.prev{width:100%;max-width:260px;aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mut);overflow:hidden;margin-bottom:8px;background:var(--surf)}
+.prev img{width:100%;height:100%;object-fit:contain}
+.modes{display:grid;gap:12px}
+.bar{height:10px;background:var(--surf);border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--green);width:100%}
+.qimg{display:block;margin:12px auto;max-width:100%;max-height:300px;border-radius:14px;border:1px solid var(--line);object-fit:contain;background:#fff}
+.ch{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.ch,.grid{grid-template-columns:1fr}.grid.two{grid-template-columns:1fr 1fr}}
+.ch button{font:inherit;font-weight:600;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:56px}
+.ch button:hover:not(:disabled){border-color:var(--blue)}
+.ch button.ok{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.ch button.no{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.ch button:disabled{cursor:default}
+.fb{padding:12px;border-radius:12px;margin:12px 0;font-weight:600}
+.fb.ok{background:var(--green-bg);color:var(--green)}.fb.no{background:var(--red-bg);color:var(--red)}
+.big{font-size:48px;font-weight:800;color:var(--blue);line-height:1}
+.ov{position:fixed;inset:0;background:rgba(10,20,30,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.md{background:var(--bg);border-radius:16px;padding:20px;max-width:380px;width:100%}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:24px;z-index:30;font-weight:600}
+.err{background:var(--red-bg);color:var(--red);padding:10px;border-radius:10px;margin-top:10px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap"><header><button class="logo" data-a="go" data-v="home" aria-label="Accueil">℞</button><div><h1>Pharma Quiz</h1><div class="ar" style="font-size:14px">اختبار الصيدلة</div></div></header><main id="app"></main></div>
+<div id="layer"></div>
+<script>
+const S={fams:[],meds:[],view:"home",form:{},openFam:null,editFam:null,famDraft:"",newFam:"",Q:null,confirm:null,toast:"",err:"",ready:false};
+let db,T=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).trim().toLowerCase();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>{const seen=new Set();return a.filter(x=>{const k=norm(x);if(seen.has(k))return false;seen.add(k);return true})};
+/* ---------- IndexedDB ---------- */
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("pharmaquiz",1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("families",{keyPath:"id",autoIncrement:true});d.createObjectStore("meds",{keyPath:"id",autoIncrement:true})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function tx(store,mode,fn){return new Promise((res,rej)=>{const t=db.transaction(store,mode);const q=fn(t.objectStore(store));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+async function load(){S.fams=await tx("families","readonly",o=>o.getAll());S.meds=await tx("meds","readonly",o=>o.getAll())}
+const famName=id=>(S.fams.find(f=>f.id===id)||{}).name||"—";
+const famCount=id=>S.meds.filter(m=>m.famId===id).length;
+function toast(m){S.toast=m;render();setTimeout(()=>{S.toast="";render()},1800)}
+function go(v){clearInterval(T);T=null;S.view=v;S.err="";window.scrollTo(0,0);render()}
+/* ---------- Views ---------- */
+function bil(fr,ar){return `${fr}<span class="ar">${ar}</span>`}
+function vHome(){
+ const e=S.meds.length===0;
+ return `<div class="grid two"><div class="stat"><b>${S.meds.length}</b>Médicaments <span class="ar">الأدوية</span></div><div class="stat g"><b>${S.fams.length}</b>Familles thérapeutiques <span class="ar">العائلات العلاجية</span></div></div>
+ ${e?`<div class="empty" style="margin-top:16px"><b>Votre bibliothèque est vide.</b>Ajoutez votre premier médicament pour commencer.<span class="ar" style="display:block">أضف أول دواء لك للبدء.</span></div>`:""}
+ <div class="grid" style="margin-top:16px">
+ <button class="btn p" data-a="new">${bil("Ajouter un médicament","إضافة دواء")}</button>
+ <button class="btn" data-a="go" data-v="meds">${bil("Gérer les médicaments","إدارة الأدوية")}</button>
+ <button class="btn" data-a="go" data-v="fams">${bil("Gérer les familles","إدارة العائلات")}</button>
+ <button class="btn g" data-a="go" data-v="setup">${bil("Commencer le quiz","ابدأ الاختبار")}</button></div>`}
+function vMeds(){
+ return `<div class="row" style="justify-content:space-between"><div><h2>Médicaments <span class="ar">الأدوية</span></h2><p class="sub">${S.meds.length} enregistré(s)</p></div><button class="btn p s" data-a="new">${bil("Ajouter","إضافة")}</button></div>
+ ${S.meds.length?S.meds.map(m=>`<div class="item"><img src="${esc(m.img)}" alt=""><div class="t"><b>${esc(m.brand)}</b><span>DCI : ${esc(m.dci)}</span><br><span class="tag">${esc(famName(m.famId))}</span></div><div class="row"><button class="btn s" data-a="edit" data-id="${m.id}">Modifier</button><button class="btn s d" data-a="delmed" data-id="${m.id}">Supprimer</button></div></div>`).join(""):`<div class="empty"><b>Aucun médicament pour le moment.</b>Ajoutez votre premier médicament.</div>`}
+ <div class="row sec"><button class="btn s" data-a="go" data-v="home">← Accueil</button></div>`}
+function vForm(){
+ const f=S.form,noFam=!S.fams.length,fid=noFam?"__new":f.famId;
+ return `<h2>${f.id?"Modifier le médicament":"Ajouter un médicament"} <span class="ar">${f.id?"تعديل دواء":"إضافة دواء"}</span></h2><p class="sub">Toutes les informations sont saisies manuellement.</p>
+ <label>Image du médicament <span class="ar">صورة الدواء</span></label>
+ <div class="prev">${f.img?`<img src="${esc(f.img)}" alt="Aperçu">`:"Aucune image"}</div>
+ <input type="file" id="file" accept="image/*" hidden><button class="btn s" data-a="pick" style="display:inline-flex">${f.img?"Changer l’image":"Choisir une image"}</button>
+ <label for="brand">Nom commercial <span class="ar">الاسم التجاري</span></label><input type="text" id="brand" data-k="brand" value="${esc(f.brand)}" autocomplete="off">
+ <label for="dci">DCI <span class="ar">التسمية الدولية المشتركة</span></label><input type="text" id="dci" data-k="dci" value="${esc(f.dci)}" autocomplete="off">
+ <label for="fam">Famille thérapeutique <span class="ar">العائلة العلاجية</span></label>
+ <select id="fam" data-k="famId">${noFam?"":`<option value="">— Choisir —</option>`}${S.fams.map(x=>`<option value="${x.id}" ${String(fid)===String(x.id)?"selected":""}>${esc(x.name)}</option>`).join("")}<option value="__new" ${fid==="__new"?"selected":""}>+ Nouvelle famille…</option></select>
+ ${fid==="__new"?`<label for="nf">Nom de la nouvelle famille</label><input type="text" id="nf" data-k="newFam" value="${esc(f.newFam)}" autocomplete="off">`:""}
+ ${S.err?`<div class="err">${esc(S.err)}</div>`:""}
+ <div class="row sec"><button class="btn g" data-a="savemed">Enregistrer <span class="ar">حفظ</span></button><button class="btn" data-a="go" data-v="meds">Annuler</button></div>`}
+function vFams(){
+ return `<h2>Familles thérapeutiques <span class="ar">العائلات العلاجية</span></h2><p class="sub">Les noms sont libres : créez les vôtres.</p>
+ <div class="row"><input type="text" id="addfam" placeholder="Nouvelle famille" style="flex:1;min-width:180px" data-k="famNew" value="${esc(S.newFam)}"><button class="btn g s" data-a="addfam">Ajouter</button></div>${S.err?`<div class="err">${esc(S.err)}</div>`:""}
+ <div class="sec">${S.fams.length?S.fams.map(f=>{const n=famCount(f.id),ed=S.editFam===f.id,op=S.openFam===f.id;
+ return `<div class="item" style="display:block"><div class="row">${ed?`<input type="text" id="fe" data-k="famDraft" value="${esc(S.famDraft)}" style="flex:1;min-width:160px"><button class="btn g s" data-a="savefam" data-id="${f.id}">OK</button><button class="btn s" data-a="canfam">Annuler</button>`:`<div class="t" style="flex:1"><b>${esc(f.name)}</b><span>${n} médicament(s)</span></div><button class="btn s" data-a="togfam" data-id="${f.id}">${op?"Masquer":"Voir"}</button><button class="btn s" data-a="editfam" data-id="${f.id}">Renommer</button><button class="btn s d" data-a="delfam" data-id="${f.id}" ${n?"disabled title=\"Famille utilisée\"":""}>Supprimer</button>`}</div>
+ ${op?`<div style="margin-top:10px">${n?S.meds.filter(m=>m.famId===f.id).map(m=>`<div class="row" style="margin:6px 0"><img src="${esc(m.img)}" alt="" style="width:40px;height:40px;border-radius:8px;object-fit:cover"><span><b>${esc(m.brand)}</b> <span class="ar" style="direction:ltr">(${esc(m.dci)})</span></span></div>`).join(""):`<span class="sub">Aucun médicament dans cette famille.</span>`}</div>`:""}</div>`}).join(""):`<div class="empty"><b>Aucune famille.</b>Ajoutez-en une ici ou depuis le formulaire d’un médicament.</div>`}</div>
+ <p class="sub">Une famille utilisée par des médicaments ne peut pas être supprimée.</p><button class="btn s" data-a="go" data-v="home">← Accueil</button>`}
+/* quiz availability and construction */
+const MODES={1:["Famille depuis l’image","تحديد العائلة العلاجية من الصورة","À quelle famille thérapeutique appartient ce médicament ?"],2:["Nom commercial depuis l’image","تحديد الاسم التجاري من الصورة","Quel est le nom commercial de ce médicament ?"],3:["DCI depuis l’image","تحديد الـDCI من الصورة","Quelle est la DCI de ce médicament ?"]};
+const pool=m=>m==1?S.fams.map(f=>f.name):m==2?S.meds.map(x=>x.brand):S.meds.map(x=>x.dci);
+function avail(m){if(!S.meds.length)return"Ajoutez d’abord des médicaments.";if(uniq(pool(m)).length<2)return m==1?"Il faut au moins 2 familles.":"Il faut au moins 2 valeurs différentes.";return""}
+function vSetup(){return `<h2>Quiz <span class="ar">الاختبار</span></h2><p class="sub">10 secondes par question. Les questions viennent uniquement de vos données.</p><div class="modes">${[1,2,3].map(m=>{const a=avail(m);return `<button class="btn ${a?"":"g"}" data-a="start" data-m="${m}" ${a?"disabled":""}><span>Mode ${m} : ${MODES[m][0]}</span><span class="ar">${MODES[m][1]}</span>${a?`<span style="font-weight:400;font-size:13px">${a}</span>`:""}</button>`}).join("")}</div><div class="sec"><button class="btn s" data-a="go" data-v="home">← Accueil</button></div>`}
+function start(m){
+ const meds=shuffle(S.meds).slice(0,10);
+ const qs=meds.map(x=>{const c=m==1?famName(x.famId):m==2?x.brand:x.dci;const o=shuffle(uniq(pool(m)).filter(v=>norm(v)!==norm(c))).slice(0,3);return{m:x,correct:c,choices:shuffle([c,...o]),pick:undefined,done:false}});
+ S.Q={mode:m,qs,i:0,score:0,t0:Date.now()};S.view="quiz";render()}
+function vQuiz(){
+ const Q=S.Q;if(Q.fin)return vRes();
+ const q=Q.qs[Q.i],last=Q.i===Q.qs.length-1;
+ return `<div class="row" style="justify-content:space-between"><b>Question ${Q.i+1}/${Q.qs.length}</b><span class="tag">Score : ${Q.score}</span><b id="tnum" style="color:var(--blue)">${q.done?"":"10"}</b></div>
+ <div class="bar"><i id="tbar" style="width:${q.done?0:100}%"></i></div>
+ <p style="font-weight:700;margin:6px 0">${MODES[Q.mode][2]}</p>
+ <img class="qimg" src="${esc(q.m.img)}" alt="Médicament">
+ <div class="ch">${q.choices.map((c,i)=>{let k="";if(q.done){if(c===q.correct)k="ok";else if(i===q.pick)k="no"}return `<button class="${k}" data-a="ans" data-i="${i}" ${q.done?"disabled":""}>${esc(c)}</button>`}).join("")}</div>
+ ${q.done?`<div class="fb ${q.ok?"ok":"no"}">${q.pick==null?"Temps écoulé ! ":q.ok?"Bonne réponse ! ":"Mauvaise réponse. "}Réponse correcte : ${esc(q.correct)}</div><button class="btn p" data-a="next">${last?"Voir les résultats":"Question suivante"}</button>`:""}
+ <div class="sec"><button class="btn s d" data-a="quit">Quitter le quiz</button></div>`}
+function vRes(){
+ const Q=S.Q,n=Q.qs.length,wrong=Q.qs.filter(q=>!q.ok),pc=Math.round(Q.score/n*100);
+ return `<h2>Résultats <span class="ar">النتائج</span></h2><div class="stat g" style="margin:12px 0"><span class="big">${Q.score}/${n}</span> <span class="tag">${pc} %</span><div>Bonnes réponses : ${Q.score} · Mauvaises : ${wrong.length}</div></div>
+ ${wrong.length?`<h2 class="sec" style="font-size:17px">Réponses à revoir</h2>${wrong.map(q=>`<div class="item"><img src="${esc(q.m.img)}" alt=""><div class="t"><b>${esc(q.correct)}</b><span>${q.pick==null?"Pas de réponse (temps écoulé)":"Votre réponse : "+esc(q.choices[q.pick])}</span></div></div>`).join("")}`:`<div class="fb ok">Parfait, aucune erreur !</div>`}
+ <div class="row sec"><button class="btn g" data-a="start" data-m="${Q.mode}">Rejouer</button><button class="btn" data-a="go" data-v="setup">Autre mode</button><button class="btn" data-a="go" data-v="home">Accueil</button></div>`}
+/* ---------- Render ---------- */
+function render(){
+ const V={home:vHome,meds:vMeds,form:vForm,fams:vFams,setup:vSetup,quiz:vQuiz};
+ const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;
+ $("#app").innerHTML=S.ready?V[S.view]():"<p class='sub'>Chargement…</p>";
+ if(id&&$("#"+id)&&$("#"+id).tagName==="INPUT"&&$("#"+id).type==="text"){const e=$("#"+id);e.focus();try{e.setSelectionRange(pos,pos)}catch(x){}}
+ $("#layer").innerHTML=(S.confirm?`<div class="ov"><div class="md"><p style="font-weight:600">${esc(S.confirm.msg)}</p><div class="row"><button class="btn d" data-a="yes">Supprimer</button><button class="btn" data-a="no">Annuler</button></div></div></div>`:"")+(S.toast?`<div class="toast">${esc(S.toast)}</div>`:"");
+ if(S.view==="quiz"&&S.Q&&!S.Q.fin&&!S.Q.qs[S.Q.i].done&&!T)T=setInterval(tick,100);
+}
+function tick(){const Q=S.Q;if(!Q||Q.fin||S.view!=="quiz"){clearInterval(T);T=null;return}
+ const left=10-(Date.now()-Q.t0)/1000;const b=$("#tbar"),n=$("#tnum");
+ if(b)b.style.width=Math.max(0,left*10)+"%";if(n)n.textContent=Math.max(0,Math.ceil(left));
+ if(left<=0)answer(null)}
+function answer(i){const Q=S.Q,q=Q.qs[Q.i];if(q.done)return;clearInterval(T);T=null;q.done=true;q.pick=i;q.ok=i!=null&&q.choices[i]===q.correct;if(q.ok)Q.score++;render()}
+/* ---------- Actions ---------- */
+function blank(){return{id:null,brand:"",dci:"",famId:"",newFam:"",img:""}}
+function resize(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(file)})}
+async function saveMed(){
+ const f=S.form,brand=f.brand.trim(),dci=f.dci.trim();
+ if(!f.img)return fail("Choisissez une image du médicament.");
+ if(!brand)return fail("Saisissez le nom commercial.");
+ if(!dci)return fail("Saisissez la DCI.");
+ let fid=f.famId;
+ try{
+  if(!S.fams.length||fid==="__new"){const nm=f.newFam.trim();if(!nm)return fail("Saisissez le nom de la nouvelle famille.");
+   const ex=S.fams.find(x=>norm(x.name)===norm(nm));fid=ex?ex.id:await tx("families","readwrite",o=>o.add({name:nm}))}
+  else if(!fid)return fail("Sélectionnez une famille thérapeutique.");
+  else fid=Number(fid);
+  const rec={brand,dci,famId:fid,img:f.img};if(f.id)rec.id=f.id;
+  await tx("meds","readwrite",o=>o.put(rec));await load();S.view="meds";S.err="";toast("Médicament enregistré")
+ }catch(e){fail("Erreur d’enregistrement : "+e.message)}}
+function fail(m){S.err=m;render()}
+async function addFam(){const nm=S.newFam.trim();if(!nm)return fail("Saisissez un nom de famille.");if(S.fams.some(f=>norm(f.name)===norm(nm)))return fail("Cette famille existe déjà.");
+ await tx("families","readwrite",o=>o.add({name:nm}));S.newFam="";S.err="";await load();toast("Famille ajoutée")}
+async function saveFam(id){const nm=S.famDraft.trim();if(!nm)return fail("Le nom ne peut pas être vide.");if(S.fams.some(f=>f.id!==id&&norm(f.name)===norm(nm)))return fail("Ce nom existe déjà.");
+ await tx("families","readwrite",o=>o.put({id,name:nm}));S.editFam=null;S.err="";await load();toast("Famille modifiée")}
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=b.dataset.a,id=Number(b.dataset.id);
+ try{switch(a){
+  case"go":go(b.dataset.v);break;
+  case"new":S.form=blank();go("form");break;
+  case"edit":{const m=S.meds.find(x=>x.id===id);S.form={id:m.id,brand:m.brand,dci:m.dci,famId:String(m.famId),newFam:"",img:m.img};go("form");break}
+  case"pick":$("#file").click();break;
+  case"savemed":await saveMed();break;
+  case"delmed":S.confirm={msg:"Supprimer ce médicament ?",fn:async()=>{await tx("meds","readwrite",o=>o.delete(id));await load();toast("Médicament supprimé")}};render();break;
+  case"addfam":await addFam();break;
+  case"editfam":S.editFam=id;S.famDraft=famName(id);render();break;
+  case"canfam":S.editFam=null;S.err="";render();break;
+  case"savefam":await saveFam(id);break;
+  case"togfam":S.openFam=S.openFam===id?null:id;render();break;
+  case"delfam":S.confirm={msg:"Supprimer cette famille ?",fn:async()=>{await tx("families","readwrite",o=>o.delete(id));await load();toast("Famille supprimée")}};render();break;
+  case"yes":{const c=S.confirm;S.confirm=null;await c.fn();break}
+  case"no":S.confirm=null;render();break;
+  case"start":start(Number(b.dataset.m));break;
+  case"ans":answer(Number(b.dataset.i));break;
+  case"next":{const Q=S.Q;if(Q.i>=Q.qs.length-1)Q.fin=true;else{Q.i++;Q.t0=Date.now()}render();break}
+  case"quit":clearInterval(T);T=null;S.Q=null;go("setup");break;
+ }}catch(x){fail("Erreur : "+x.message)}});
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;
+ if(k==="famNew")S.newFam=e.target.value;else if(k==="famDraft")S.famDraft=e.target.value;else if(k!=="famId")S.form[k]=e.target.value});
+document.addEventListener("change",async e=>{
+ if(e.target.dataset.k==="famId"){S.form.famId=e.target.value;render()}
+ if(e.target.id==="file"&&e.target.files[0]){try{S.form.img=await resize(e.target.files[0]);S.err="";render()}catch(x){fail("Image illisible. Essayez un autre fichier.")}}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="addfam")addFam();if(e.key==="Enter"&&e.target.id==="fe")saveFam(S.editFam)});
+(async()=>{try{db=await openDB();await load()}catch(x){S.err="Stockage local indisponible : "+x.message}S.ready=true;render()})();
+</script>
+</body>
+</html>
